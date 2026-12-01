@@ -44,24 +44,24 @@ h1 em,h2 em{font-family:'Ceraph',serif;font-style:italic;font-weight:300}
 .note{margin:40px 80px 0;text-align:center;font-family:'Ceraph',serif;font-style:italic;font-size:38px;color:var(--ink)}
 
 /* 3 */
-.s3 .hero{position:absolute!important;right:0;top:0;width:470px;height:1350px}
-.s3 .head{width:640px;padding-right:40px}
-.s3 .head h2{font-size:106px}
-.opt{margin:30px 56px 0 80px;width:504px;background:var(--card);border-radius:4px;padding:36px 36px 38px;border-left:3px solid var(--gold)}
-.opt .n{font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.opt h3{font-family:'Milanesa',serif;font-weight:300;font-size:48px;line-height:1.05;margin-top:10px}
-.opt p{font-size:23px;line-height:1.5;color:var(--muted);margin-top:12px;font-weight:300}
-.s3 .smallnote{margin:36px 0 0 80px;width:504px;font-family:'Ceraph',serif;font-style:italic;font-size:38px;line-height:1.3}
-.s3 .tipbox{margin:30px 0 0 80px}
+.n{font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.s3 .card .photo{height:600px}
+.row-note{display:flex;align-items:center;justify-content:space-between;margin:40px 80px 0}
+.script-note{font-family:'Ceraph',serif;font-style:italic;font-size:34px}
+.row-note .pill{white-space:nowrap}
 
 /* 4 */
-.trio{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:46px 80px 0}
-.trio .card .photo{height:420px}
-.trio .wide{grid-column:1/3;display:flex}
-.trio .wide .photo{width:470px;height:auto;min-height:300px;flex:none}
-.trio .wide .body{display:flex;flex-direction:column;justify-content:center}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.chips span{background:rgba(202,211,227,.6);border-radius:999px;padding:10px 18px 9px;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.bday{margin:48px 80px 0;display:flex}
+.bday .pair{display:flex;gap:6px;width:600px;flex:none}
+.bday .pair .photo{flex:1;height:560px;position:relative;background-size:auto 610px!important;background-position:50% 100%!important}
+.tag{position:absolute;left:14px;bottom:14px;background:rgba(244,241,234,.92);border-radius:999px;padding:8px 16px 7px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.bday .body{display:flex;flex-direction:column;justify-content:center;padding:30px 34px}
+.minirow{display:flex;gap:24px;margin:24px 80px 0}
+.mini{display:flex}
+.mini .photo{width:200px;flex:none;height:300px}
+.mini .body{padding:24px 26px;display:flex;flex-direction:column;justify-content:center}
+.mini h3{font-size:40px}
+.mini p{font-size:21px}
 
 /* 5 */
 .s5 .photo{position:absolute!important;inset:0 0 auto 0;height:620px;background-position:50% 45%}
@@ -121,24 +121,30 @@ h1 em,h2 em{font-family:'Ceraph',serif;font-style:italic;font-weight:300}
 
 <!-- 3 CAKE SMASH -->
 <section class="slide s3 paper" id="s3">
-  <div class="hero photo" style="background-image:url(../assets/birthday.real.jpg)"></div>
   <div class="head">
     <div class="kicker">02 &middot; first birthday</div>
     <h2>Cake <em>smash</em>, two ways</h2>
   </div>
-  <div class="opt">
-    <div class="n">simple smash</div>
-    <h3>Simple &amp; classic</h3>
-    <p>A clean solid-color or wall backdrop. Just your baby, the cake and the mess.</p>
+  <div class="duo">
+    <div class="card">
+      <div class="photo" style="background-image:url(../assets/simple-smash.jpg);background-position:50% 75%"></div>
+      <div class="body">
+        <div class="n">simple smash</div>
+        <h3>Simple &amp; classic</h3>
+        <p>A clean backdrop. Just your baby and the cake.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="photo" style="background-image:url(../assets/birthday.real.jpg);background-position:50% 60%"></div>
+      <div class="body">
+        <div class="n">special custom smash</div>
+        <h3>Made just for them</h3>
+        <p>A unique theme with custom props, designed from scratch.</p>
+      </div>
+    </div>
   </div>
-  <div class="opt">
-    <div class="n">special smash</div>
-    <h3>Made just for them</h3>
-    <p>A unique theme planned, designed and built from scratch, with custom props and styling.</p>
-  </div>
-  <div class="smallnote">You bring the cake.<br>We handle everything else.</div>
-  <div class="tipbox"><span class="pill">book 7–8 weeks ahead</span></div>
-  <div class="foot" style="right:470px"><span>@tinysnapsstudio</span><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
+  <div class="row-note"><span class="script-note">You bring the cake, we do the rest.</span><span class="pill">book 7–8 weeks ahead</span></div>
+  <div class="foot"><span>@tinysnapsstudio</span><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
 </section>
 
 <!-- 4 GROWING UP -->
@@ -147,20 +153,25 @@ h1 em,h2 em{font-family:'Ceraph',serif;font-style:italic;font-weight:300}
     <div class="kicker">03 &middot; growing up together</div>
     <h2>Every <em>chapter</em> after</h2>
   </div>
-  <div class="trio">
-    <div class="card">
-      <div class="photo" style="background-image:url(../assets/cakesmash.real.jpg);background-position:50% 35%"></div>
-      <div class="body"><h3>Birthday</h3><p>Themed sets for ages 2 and up.</p></div>
+  <div class="bday card">
+    <div class="pair">
+      <div class="photo" style="background-image:url(../assets/simple-birthday.jpg);background-position:50% 70%"><span class="tag">simple</span></div>
+      <div class="photo" style="background-image:url(../assets/cakesmash.real.jpg);background-position:50% 35%"><span class="tag">custom</span></div>
     </div>
-    <div class="card">
-      <div class="photo" style="background-image:url(../assets/family.real.jpg);background-position:50% 60%"></div>
+    <div class="body">
+      <div class="n">ages 2 and up</div>
+      <h3>Birthday</h3>
+      <p>Simple or custom, just like cake smash. Taller sets built for bigger kids.</p>
+    </div>
+  </div>
+  <div class="minirow">
+    <div class="card mini">
+      <div class="photo" style="background-image:url(../assets/family.real.jpg);background-position:50% 62%"></div>
       <div class="body"><h3>Family</h3><p>Everyone together, relaxed and real.</p></div>
     </div>
-    <div class="card wide">
+    <div class="card mini">
       <div class="photo" style="background-image:url(../assets/holiday.real.jpg)"></div>
-      <div class="body"><h3>Holiday minis</h3><p>Seasonal sets all year round.</p>
-        <div class="chips"><span>15 min</span><span>10 edited images</span><span>up to 5 people</span></div>
-      </div>
+      <div class="body"><h3>Holiday minis</h3><p>15 min &middot; 10 edited images &middot; up to 5 people</p></div>
     </div>
   </div>
   <div class="foot"><span>@tinysnapsstudio</span><div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div></div>
