@@ -1,95 +1,98 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Josefin+Sans:wght@300;400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f0e9;--card:#fffdf9;--ink:#2e2a26;--muted:#7a716a;--sage:#8f9d7e;--sage-d:#6d7b5e;--blush:#d9b8a6;--line:#e4dcd1}
+/* Brand fonts (from Tiny Snaps brand folder) */
+@font-face{font-family:'Milanesa';src:url(../brand/fonts/MilanesaSerif-Light.otf);font-weight:300}
+@font-face{font-family:'Ceraph';src:url(../brand/fonts/Ceraph-LightItalic.otf);font-style:italic;font-weight:300}
+@font-face{font-family:'Albert';src:url(../brand/fonts/AlbertSans-Variable.ttf);font-weight:100 900}
+/* Brand Manual palette: #000000 #312B22 #B79F66 #A6A2B5 #CAD3E3 #F4F1EA */
+:root{--ink:#312B22;--gold:#B79F66;--lav:#A6A2B5;--blue:#CAD3E3;--cream:#F4F1EA;--card:#FBF9F5;--muted:#6f675c;--line:#e0d9cb}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#ccc;font-family:'Josefin Sans',sans-serif;color:var(--ink)}
-.slide{width:1080px;height:1350px;background:var(--bg);position:relative;overflow:hidden;margin:0 0 40px}
-.serif{font-family:'Cormorant Garamond',serif}
-.script{font-family:'Pinyon Script',cursive;font-weight:400}
-.kicker{font-size:22px;letter-spacing:.32em;text-transform:uppercase;color:var(--sage-d);font-weight:400}
-h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.02;letter-spacing:-.005em}
-h1 em,h2 em{font-style:italic;color:var(--sage-d)}
-.foot{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:space-between;align-items:center;padding:0 72px;font-size:20px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.dots{display:flex;gap:10px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--sage-d)}
+body{background:#ccc;font-family:'Albert',sans-serif;color:var(--ink)}
+.slide{width:1080px;height:1350px;background:var(--cream);position:relative;overflow:hidden;margin:0 0 40px}
+.slide.paper::before{content:"";position:absolute;inset:0;background:url(../brand/pattern-floral.jpg) center/900px auto;opacity:.22;pointer-events:none}
+.slide>*{position:relative}
+.kicker{font-size:21px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:400}
+h1,h2{font-family:'Milanesa',serif;font-weight:300;line-height:1.04;color:var(--ink)}
+h1 em,h2 em{font-family:'Ceraph',serif;font-style:italic;font-weight:300}
+.foot{position:absolute!important;left:0;right:0;bottom:44px;display:flex;justify-content:space-between;align-items:center;padding:0 72px;font-size:19px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.dots{display:flex;gap:10px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
 .photo{background-size:cover;background-position:center}
-.pill{display:inline-block;border:1.5px solid var(--sage);color:var(--sage-d);border-radius:999px;padding:12px 24px 9px;font-size:20px;letter-spacing:.16em;text-transform:uppercase}
+.pill{display:inline-block;border:1.5px solid var(--gold);color:var(--ink);border-radius:999px;padding:12px 26px 11px;font-size:19px;letter-spacing:.2em;text-transform:uppercase}
 
-/* 1 cover */
-.s1 .photo{position:absolute;inset:0 0 auto 0;height:800px;background-size:1275px auto;background-position:50% 0}
-.s1 .fade{position:absolute;left:0;right:0;top:700px;height:101px;background:linear-gradient(transparent,var(--bg))}
-.s1 .logo{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);width:230px;mix-blend-mode:multiply}
-.s1 .logo img{width:100%;display:block}
-.s1 .txt{position:absolute;top:830px;left:0;right:0;text-align:center;padding:0 80px}
-.s1 h1{font-size:104px;margin:22px 0 26px}
-.s1 p{font-size:28px;color:var(--muted);line-height:1.5;font-weight:300}
-.s1 .swipe{position:absolute;right:72px;top:-90px;background:rgba(255,253,249,.85);border:none}
+/* 1 cover: full-bleed photo + script wordmark, like the brand manual */
+.s1 .photo{position:absolute;inset:0;background-size:auto 1460px;background-position:46% 100%}
+.s1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(49,43,34,.45) 0%,rgba(49,43,34,0) 26%,rgba(49,43,34,0) 42%,rgba(49,43,34,.72) 72%,rgba(49,43,34,.88) 100%)}
+.s1 .script{position:absolute;top:72px;left:50%;transform:translateX(-50%);width:520px}
+.s1 .txt{position:absolute;left:0;right:0;bottom:130px;text-align:center;padding:0 70px;color:#fff}
+.s1 .kicker{color:var(--blue)}
+.s1 h1{font-size:112px;margin:26px 0 26px;color:#fff}
+.s1 p{font-size:28px;line-height:1.5;font-weight:300;color:rgba(255,255,255,.88)}
+.s1 .swipe{position:absolute;right:72px;bottom:52px;font-size:19px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 
-/* shared inner */
 .head{padding:96px 80px 0}
-.head h2{font-size:84px;margin-top:18px}
-.head p{font-size:27px;color:var(--muted);margin-top:18px;line-height:1.5;font-weight:300;max-width:860px}
+.head h2{font-size:88px;margin-top:22px}
 
 /* 2 */
-.duo{display:flex;gap:28px;padding:46px 80px 0}
-.card{background:var(--card);border-radius:28px;overflow:hidden;flex:1;box-shadow:0 2px 0 var(--line)}
+.duo{display:flex;gap:28px;padding:48px 80px 0}
+.card{background:var(--card);border-radius:4px;overflow:hidden;flex:1;box-shadow:0 1px 0 var(--line)}
 .card .photo{height:640px}
 .card .body{padding:30px 32px 34px}
-.card h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:46px;line-height:1}
+.card h3{font-family:'Milanesa',serif;font-weight:300;font-size:48px;line-height:1}
 .card p{font-size:23px;line-height:1.5;color:var(--muted);margin-top:12px;font-weight:300}
-.card .tip{margin-top:18px;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d)}
-.note{margin:40px 80px 0;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;color:var(--ink)}
+.card .tip{margin-top:18px;font-size:18px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.note{margin:40px 80px 0;text-align:center;font-family:'Ceraph',serif;font-style:italic;font-size:38px;color:var(--ink)}
 
-/* 3 cake smash */
-.s3 .hero{position:absolute;right:0;top:0;width:470px;height:1350px;background-position:50% 50%}
+/* 3 */
+.s3 .hero{position:absolute!important;right:0;top:0;width:470px;height:1350px}
 .s3 .head{width:640px;padding-right:40px}
-.s3 .head h2{font-size:100px}
-.opt{margin:30px 56px 0 80px;width:504px;background:var(--card);border-radius:24px;padding:40px 36px 42px}
-.opt .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:var(--sage-d)}
-.opt h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:48px;line-height:1;margin-top:4px}
+.s3 .head h2{font-size:106px}
+.opt{margin:30px 56px 0 80px;width:504px;background:var(--card);border-radius:4px;padding:36px 36px 38px;border-left:3px solid var(--gold)}
+.opt .n{font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.opt h3{font-family:'Milanesa',serif;font-weight:300;font-size:48px;line-height:1.05;margin-top:10px}
 .opt p{font-size:23px;line-height:1.5;color:var(--muted);margin-top:12px;font-weight:300}
-.s3 .smallnote{margin:34px 0 0 80px;width:504px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;line-height:1.3}
-.s3 .tipbox{margin:34px 0 0 80px;width:504px;font-size:20px;line-height:1.6;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-d)}
+.s3 .smallnote{margin:36px 0 0 80px;width:504px;font-family:'Ceraph',serif;font-style:italic;font-size:38px;line-height:1.3}
+.s3 .tipbox{margin:30px 0 0 80px}
 
 /* 4 */
-.trio{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:24px;padding:44px 80px 0}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:46px 80px 0}
 .trio .card .photo{height:420px}
 .trio .wide{grid-column:1/3;display:flex}
 .trio .wide .photo{width:470px;height:auto;min-height:300px;flex:none}
 .trio .wide .body{display:flex;flex-direction:column;justify-content:center}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.chips span{background:var(--bg);border-radius:999px;padding:10px 18px 7px;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-d)}
+.chips span{background:rgba(202,211,227,.6);border-radius:999px;padding:10px 18px 9px;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 
-/* 5 cta */
-.s5 .photo{position:absolute;inset:0;background-position:50% 40%}
-.s5 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,240,233,.15) 0%,rgba(245,240,233,.0) 30%,rgba(46,42,38,.25) 100%)}
-.s5 .panel{position:absolute;left:64px;right:64px;bottom:64px;background:var(--card);border-radius:36px;padding:48px 64px 46px;text-align:center}
-.s5 .panel img{width:240px;display:block;margin:0 auto;mix-blend-mode:multiply}
-.s5 h2{font-size:84px;margin:18px 0 14px}
+/* 5 */
+.s5 .photo{position:absolute!important;inset:0 0 auto 0;height:620px;background-position:50% 45%}
+.s5 .panel{position:absolute!important;left:0;right:0;top:560px;bottom:0;background:var(--cream);border-radius:60px 60px 0 0;padding:64px 120px 0;text-align:center;overflow:hidden}
+.s5 .panel::before{content:"";position:absolute;inset:0;background:url(../brand/pattern-floral.jpg) center/900px auto;opacity:.22}
+.s5 .panel>*{position:relative}
+.s5 .panel img{width:280px;display:block;margin:0 auto}
+.s5 h2{font-size:80px;margin:34px 0 14px}
 .s5 .sub{font-size:25px;color:var(--muted);line-height:1.5;font-weight:300}
-.btn{display:flex;align-items:center;justify-content:center;gap:16px;border-radius:999px;height:96px;font-size:27px;letter-spacing:.1em;text-transform:uppercase;margin-top:18px}
-.btn.primary{background:var(--sage-d);color:#fff;margin-top:36px}
-.btn.ghost{border:2px solid var(--ink);color:var(--ink)}
-.btn svg{width:30px;height:30px}
-.s5 .addr{margin-top:28px;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:16px;border-radius:999px;height:92px;font-size:24px;letter-spacing:.14em;text-transform:uppercase;margin-top:18px;font-weight:400}
+.btn.primary{background:var(--ink);color:var(--cream);margin-top:36px}
+.btn.ghost{border:1.5px solid var(--gold);color:var(--ink)}
+.btn svg{width:28px;height:28px}
+.s5 .addr{margin-top:28px;font-size:17px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 </style></head><body>
 
 <!-- 1 COVER -->
 <section class="slide s1" id="s1">
-  <div class="photo" style="background-image:url(../assets/newborn2.real.jpg)"></div>
-  <div class="fade"></div>
+  <div class="photo" style="background-image:url(../assets/newborn1.real.jpg)"></div>
+  <div class="shade"></div>
+  <img class="script" src="../brand/logos/script-white.png">
   <div class="txt">
     <div class="kicker">our sessions, at a glance</div>
     <h1>Which session fits <em>your</em> little one?</h1>
     <p>From the bump to big birthdays, every session we offer.</p>
-    <div class="swipe pill">swipe &rarr;</div>
   </div>
-  <div class="logo"><img src="../assets/logo.crop.png"></div>
+  <div class="swipe">swipe &rarr;</div>
 </section>
 
 <!-- 2 THE BEGINNING -->
-<section class="slide s2" id="s2">
+<section class="slide s2 paper" id="s2">
   <div class="head">
     <div class="kicker">01 &middot; the beginning</div>
     <h2>Before and <em>just after</em> hello</h2>
@@ -104,7 +107,7 @@ h1 em,h2 em{font-style:italic;color:var(--sage-d)}
       </div>
     </div>
     <div class="card">
-      <div class="photo" style="background-image:url(../assets/newborn1.real.jpg);background-position:42% 50%"></div>
+      <div class="photo" style="background-image:url(../assets/newborn2.real.jpg);background-size:auto 700px;background-position:50% 0"></div>
       <div class="body">
         <h3>Newborn</h3>
         <p>Sleepy smiles, tiny fingers, gentle posing.</p>
@@ -117,7 +120,7 @@ h1 em,h2 em{font-style:italic;color:var(--sage-d)}
 </section>
 
 <!-- 3 CAKE SMASH -->
-<section class="slide s3" id="s3">
+<section class="slide s3 paper" id="s3">
   <div class="hero photo" style="background-image:url(../assets/birthday.real.jpg)"></div>
   <div class="head">
     <div class="kicker">02 &middot; first birthday</div>
@@ -139,7 +142,7 @@ h1 em,h2 em{font-style:italic;color:var(--sage-d)}
 </section>
 
 <!-- 4 GROWING UP -->
-<section class="slide s4" id="s4">
+<section class="slide s4 paper" id="s4">
   <div class="head">
     <div class="kicker">03 &middot; growing up together</div>
     <h2>Every <em>chapter</em> after</h2>
@@ -165,17 +168,16 @@ h1 em,h2 em{font-style:italic;color:var(--sage-d)}
 
 <!-- 5 CTA -->
 <section class="slide s5" id="s5">
-  <div class="photo" style="background-image:url(../assets/family.real.jpg)"></div>
-  <div class="veil"></div>
+  <div class="photo" style="background-image:url(../assets/hero.real.jpg)"></div>
   <div class="panel">
-    <img src="../assets/logo.crop.png">
+    <img src="../brand/logos/primary-black.png">
     <h2>Let's capture <em>your</em> story</h2>
     <div class="sub">Dates fill up fast. Reserve yours today.</div>
     <div class="btn primary">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
       book at tinysnapsstudio.com</div>
     <div class="btn ghost">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 4 10 14M21 4l-7 17-4-7-7-4z" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 4 10 14M21 4l-7 17-4-7-7-4z" stroke-linejoin="round"/></svg>
       or DM us @tinysnapsstudio</div>
     <div class="addr">Westminster, CA &middot; studio sessions</div>
   </div>
