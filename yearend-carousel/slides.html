@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Milanesa';src:url(../brand/fonts/MilanesaSerif-Light.otf);font-weight:300}
+@font-face{font-family:'Ceraph';src:url(../brand/fonts/Ceraph-LightItalic.otf);font-style:italic;font-weight:300}
+@font-face{font-family:'Albert';src:url(../brand/fonts/AlbertSans-Variable.ttf);font-weight:100 900}
+:root{--ink:#312B22;--gold:#B79F66;--lav:#A6A2B5;--blue:#CAD3E3;--cream:#F4F1EA;--card:#FBF9F5;--muted:#6f675c;--line:#e0d9cb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:'Albert',sans-serif;color:var(--ink)}
+.slide{width:1080px;height:1350px;background:var(--cream);position:relative;overflow:hidden;margin:0 0 40px}
+.paper::before{content:"";position:absolute;inset:0;background:url(../brand/pattern-floral.jpg) center/900px auto;opacity:.22}
+.abs{position:absolute}
+.photo{background-size:cover;background-position:center}
+.kicker{font-size:21px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-family:'Milanesa',serif;font-weight:300;line-height:1.04}
+em{font-family:'Ceraph',serif;font-style:italic;font-weight:300}
+.foot{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:space-between;align-items:center;padding:0 72px;font-size:19px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.foot.light{color:rgba(255,255,255,.85)}
+.dots{display:flex;gap:10px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
+.light .dots i{background:rgba(255,255,255,.35)}.light .dots i.on{background:#fff}
+.tag{position:absolute;left:16px;bottom:16px;background:rgba(244,241,234,.92);border-radius:999px;padding:9px 18px 8px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+
+/* 1 cover */
+.s1 .photo{inset:0;background-position:50% 30%}
+.s1 .shade{inset:0;background:linear-gradient(180deg,rgba(49,43,34,.35) 0%,rgba(49,43,34,0) 22%,rgba(49,43,34,0) 46%,rgba(49,43,34,.70) 70%,rgba(49,43,34,.9) 100%)}
+.s1 .script{top:70px;left:50%;transform:translateX(-50%);width:500px}
+.s1 .txt{left:0;right:0;bottom:120px;text-align:center;color:#fff}
+.s1 .kicker{color:var(--blue)}
+.s1 .big{font-family:'Milanesa',serif;font-weight:300;font-size:300px;line-height:.9;margin-top:18px;letter-spacing:-.01em}
+.s1 .big em{font-size:190px;margin-left:10px}
+.s1 p{font-size:30px;font-weight:300;margin-top:20px;color:rgba(255,255,255,.9)}
+
+/* 2 grid */
+.head{left:80px;right:80px;top:96px}
+.head h2{font-size:84px;margin-top:20px}
+.grid{left:80px;right:80px;top:330px;height:880px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.grid .photo{position:relative;border-radius:4px}
+
+/* 3 full bleed */
+.s3 .photo{inset:0 0 auto 0;height:930px;background-size:auto 930px;background-position:78% 50%}
+.s3 .cap{left:0;right:0;top:930px;bottom:0;text-align:center;padding-top:70px}
+.s3 h2{font-size:86px}
+.s3 .sub{font-size:24px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:26px}
+
+/* 4 collage */
+.col{left:80px;right:80px;top:330px;height:880px;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.col .photo{position:relative;border-radius:4px}
+.col .tall{grid-row:1/3}
+
+/* 5 cta */
+.s5 .photo{left:0;top:0;width:500px;height:1350px;background-position:50% 40%}
+.s5 .panel{left:500px;right:0;top:0;bottom:0;padding:215px 64px 0;text-align:center}
+.s5 .panel img{width:230px;display:block;margin:0 auto}
+.s5 h2{font-size:76px;margin:70px 0 20px}
+.s5 .sub{font-size:24px;color:var(--muted);line-height:1.5;font-weight:300}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:999px;height:86px;font-size:21px;letter-spacing:.14em;text-transform:uppercase;margin-top:18px}
+.btn.primary{background:var(--ink);color:var(--cream);margin-top:60px}
+.btn.ghost{border:1.5px solid var(--gold);color:var(--ink)}
+.s5 .addr{margin-top:34px;font-size:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.s5 .foot{left:500px}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="slide s1" id="s1">
+  <div class="abs photo" style="background-image:url(../assets/simple-birthday.jpg)"></div>
+  <div class="abs shade"></div>
+  <img class="abs script" src="../brand/logos/script-white.png">
+  <div class="abs txt">
+    <div class="kicker">our year-end gift to you</div>
+    <div class="big">10% <em>off</em></div>
+    <p>Every session. Every package.</p>
+  </div>
+  <div class="foot light"><span>swipe &rarr;</span><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+</section>
+
+<!-- 2 EVERY SESSION -->
+<section class="slide paper" id="s2">
+  <div class="abs head">
+    <div class="kicker">10% off &middot; all packages</div>
+    <h2>Every <em>chapter</em> included</h2>
+  </div>
+  <div class="abs grid">
+    <div class="photo" style="background-image:url(../assets/maternity-blue.jpg);background-size:150% auto;background-position:58% 18%"><span class="tag">maternity</span></div>
+    <div class="photo" style="background-image:url(../assets/newborn1.real.jpg);background-size:auto 520px;background-position:46% 100%"><span class="tag">newborn</span></div>
+    <div class="photo" style="background-image:url(../assets/special-smash.jpg);background-position:50% 75%"><span class="tag">cake smash</span></div>
+    <div class="photo" style="background-image:url(../assets/family.real.jpg);background-position:50% 65%"><span class="tag">family</span></div>
+  </div>
+  <div class="foot"><span>@tinysnapsstudio</span><div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+</section>
+
+<!-- 3 FULL BLEED NEWBORN -->
+<section class="slide s3 paper" id="s3">
+  <div class="abs photo" style="background-image:url(../assets/newborn-pink-wide.jpg)"></div>
+  <div class="abs cap">
+    <h2>Tiny moments, <em>gently</em> kept</h2>
+    <div class="sub">newborn &middot; 10% off</div>
+  </div>
+  <div class="foot"><span>@tinysnapsstudio</span><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
+</section>
+
+<!-- 4 BIG LITTLE MOMENTS -->
+<section class="slide paper" id="s4">
+  <div class="abs head">
+    <div class="kicker">10% off &middot; all packages</div>
+    <h2>From first <em>smash</em> to big birthdays</h2>
+  </div>
+  <div class="abs col" style="top:420px;height:790px">
+    <div class="photo tall" style="background-image:url(../assets/simple-smash.jpg);background-position:50% 80%"><span class="tag">simple smash</span></div>
+    <div class="photo" style="background-image:url(../assets/cakesmash.real.jpg);background-size:100% auto;background-position:50% 45%"><span class="tag">special smash</span></div>
+    <div class="photo" style="background-image:url(../assets/birthday-hat.jpg);background-position:50% 40%"><span class="tag">birthday</span></div>
+  </div>
+  <div class="foot"><span>@tinysnapsstudio</span><div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div></div>
+</section>
+
+<!-- 5 CTA -->
+<section class="slide s5 paper" id="s5">
+  <div class="abs photo" style="background-image:url(../assets/maternity-cream.jpg)"></div>
+  <div class="abs panel">
+    <img src="../brand/logos/primary-black.png">
+    <h2>Save <em>10%</em> before the year ends</h2>
+    <div class="sub">On every package, from bump to birthdays.</div>
+    <div class="btn primary">book at tinysnapsstudio.com</div>
+    <div class="btn ghost">or DM us "YEAREND"</div>
+    <div class="addr">Westminster, CA</div>
+  </div>
+  <div class="foot"><span>@tinysnapsstudio</span><div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div></div>
+</section>
+</body></html>
