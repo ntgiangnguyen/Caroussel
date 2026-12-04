@@ -28,3 +28,7 @@ Source of truth: brand/brand-manual.pdf (from the "Logo Tiny Snaps" Drive folder
 
 ## Voice
 Warm, gentle, mom-to-mom. English copy. No hype, no em dashes.
+
+## Photo sources and permission
+- Client photo archive (Google Drive, organized by month and client): https://drive.google.com/drive/folders/1kIGpSbOwsy2mmtlTmvlw6__GX1Z05tLd
+- Some clients do NOT allow their photos on social media. Always ask the owner before using any photo from this archive in a post or carousel.
