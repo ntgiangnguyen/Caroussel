@@ -33,7 +33,7 @@ SESSIONS=[
          ('Classic','$800',['1 custom-designed setup + photos with parents <b>or</b> 1 custom-designed setup + 1 simple setup','45-minute session','20 professionally edited images','Custom props & styling included','Cake & outfit not included']),
          ('Signature','$1,250',['1 custom-designed setup + 1 simple setup + photos with parents <b>or</b> 1 custom-designed setup + 2 simple setups','1-hour session','30 professionally edited images','Custom props & styling included','Cake & outfit not included'])],
   addons=[('Extra person','$50'),('Twins','$150'),('Extra edited image','$50 / image'),('Makeup & hair for mom','$200 / person')],credit='$50'),
- dict(id='milestone',title='Milestone',size=100,photo='simple/s7.jpg',pos='30% 100%',extra='background-size:150% auto',
+ dict(id='milestone',title='Milestone',size=100,photo=None,
   line='Little moments between the big ones',
   tiers=[('Petite','$400',['2 simple setups','30-minute session','10 professionally edited images','Cake & outfit not included']),
          ('Classic','$600',['2 simple setups + photos with parents <b>or</b> 3 simple setups','45-minute session','20 professionally edited images','$50 credit for print products','Cake & outfit not included']),
@@ -56,6 +56,8 @@ def foot(raw=True):
     return f'{r}<div class="foot"><span>tinysnapsstudio.com</span><span>@tinysnapsstudio</span><span>Westminster, CA</span></div>'
 
 def hero(d,kicker):
+    if not d.get('photo'):
+        return f'''<div class="chead"><img src="../brand/logos/primary-black.png" class="logo"><div class="kicker">{kicker}</div><h1>{d['title']}</h1><div class="cline">{d['line']}</div></div>'''
     return f'''<div class="hero" style="background-image:url(../assets/{d['photo']});background-position:{d['pos']};{d.get('extra','')}"></div>
 <div class="head"><img src="../brand/logos/primary-black.png" class="logo"><div class="kicker">{kicker}</div>
 <h1 style="font-size:{d['size']}px">{d['title']}</h1><div class="line">{d['line']}</div></div>'''
@@ -68,7 +70,7 @@ def addons(items,credit=None):
 pages=[]
 for d in SESSIONS:
     cards=''.join(f'''<div class="tier"><div class="num">0{i+1}</div><div class="name">{n}</div><div class="price">{p}</div><ul>{''.join(f'<li>{f}</li>' for f in fs)}</ul></div>''' for i,(n,p,fs) in enumerate(d['tiers']))
-    pages.append((d['id'],f'''<section class="page paper" id="{d['id']}">{hero(d,'session packages')}
+    pages.append((d['id'],f'''<section class="page paper{'' if d.get('photo') else ' nophoto'}" id="{d['id']}">{hero(d,'session packages')}
 <div class="body"><div class="tiers">{cards}</div>{addons(d['addons'],d['credit'])}</div>{foot()}</section>'''))
 for d in SINGLE:
     fl=''.join(f'<li>{E(f)}</li>' for f in d['feats'])
