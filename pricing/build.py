@@ -25,7 +25,7 @@ SESSIONS=[
   line='Simple setups for big kids, ages 2 and up',
   tiers=[('Petite','$450',['2 simple setups','30-minute session','10 professionally edited images','Cake & outfit not included']),
          ('Classic','$650',['2 simple setups + photos with parents <b>or</b> 3 simple setups','45-minute session','20 professionally edited images','Cake & outfit not included']),
-         ('Premium','$1,050',['3 simple setups + photos with parents & siblings (up to 4 people) <b>or</b> 4 simple setups','60-minute session','30 professionally edited images','Cake & outfit not included'])],
+         ('Signature','$1,050',['3 simple setups + photos with parents & siblings (up to 4 people) <b>or</b> 4 simple setups','60-minute session','30 professionally edited images','Cake & outfit not included'])],
   addons=[('Extra edited image','$50 / image'),('Makeup & hair for mom','$200 / person'),('Outfit rental','from $15')],credit='$50'),
  dict(id='custom-birthday',title='Customized<br>Birthday',size=84,photo='cakesmash.real.jpg',pos='50% 45%',
   line='A one-of-a-kind theme for ages 2 and up',
@@ -33,7 +33,7 @@ SESSIONS=[
          ('Classic','$800',['1 custom-designed setup + photos with parents <b>or</b> 1 custom-designed setup + 1 simple setup','45-minute session','20 professionally edited images','Custom props & styling included','Cake & outfit not included']),
          ('Signature','$1,250',['1 custom-designed setup + 1 simple setup + photos with parents <b>or</b> 1 custom-designed setup + 2 simple setups','1-hour session','30 professionally edited images','Custom props & styling included','Cake & outfit not included'])],
   addons=[('Extra person','$50'),('Twins','$150'),('Extra edited image','$50 / image'),('Makeup & hair for mom','$200 / person')],credit='$50'),
- dict(id='milestone',title='Milestone',size=100,photo='simple/s17.jpg',pos='50% 85%',
+ dict(id='milestone',title='Milestone',size=100,photo='simple/s7.jpg',pos='30% 100%',extra='background-size:150% auto',
   line='Little moments between the big ones',
   tiers=[('Petite','$400',['2 simple setups','30-minute session','10 professionally edited images','Cake & outfit not included']),
          ('Classic','$600',['2 simple setups + photos with parents <b>or</b> 3 simple setups','45-minute session','20 professionally edited images','$50 credit for print products','Cake & outfit not included']),
@@ -56,7 +56,7 @@ def foot(raw=True):
     return f'{r}<div class="foot"><span>tinysnapsstudio.com</span><span>@tinysnapsstudio</span><span>Westminster, CA</span></div>'
 
 def hero(d,kicker):
-    return f'''<div class="hero" style="background-image:url(../assets/{d['photo']});background-position:{d['pos']}"></div>
+    return f'''<div class="hero" style="background-image:url(../assets/{d['photo']});background-position:{d['pos']};{d.get('extra','')}"></div>
 <div class="head"><img src="../brand/logos/primary-black.png" class="logo"><div class="kicker">{kicker}</div>
 <h1 style="font-size:{d['size']}px">{d['title']}</h1><div class="line">{d['line']}</div></div>'''
 
@@ -104,7 +104,7 @@ pages.append(('prints',f'''<section class="page paper" id="prints"><div class="c
 # Bundles
 BU=[('The Keepsake','A little more to love','',['5 fully edited images','Mini accordion books (set of 3)'],'$320','$275','$45','accordion'),
     ('The Heirloom','Perfect for gifting','most popular',['10 fully edited images','Keepsake folio (set of 10)'],'$750','$650','$100','folio'),
-    ('The Signature','A complete collection','best value',['20 fully edited images','8 × 8 heirloom album','16 × 20 framed print','Upgrade to acrylic +$100'],'$1,400','$1,150','$250','album')]
+    ('The Signature','A complete collection','best value',['20 fully edited images','8 × 8 heirloom album','16 × 20 framed print','Upgrade to acrylic +$100'],'$1,500','$1,150','$350','album')]
 cards=''.join(f'''<div class="bcard{' feat' if tag else ''}">{f'<div class="btag">{tag}</div>' if tag else ''}{icon(ic)}<div class="name">{n}</div><div class="bline">{l}</div><ul>{''.join(f'<li>{x}</li>' for x in items)}</ul><div class="reg">Regular value <s>{reg}</s></div><div class="price">{p}</div><div class="save">save {sv}</div></div>''' for n,l,tag,items,reg,p,sv,ic in BU)
 pages.append(('bundles',f'''<section class="page paper" id="bundles"><div class="chead"><img src="../brand/logos/primary-black.png" class="logo"><div class="kicker">heirloom bundles</div><h1>Save more, <em>cherish</em> more</h1></div>
 <div class="body"><div class="bgrid">{cards}</div><div class="bnote">Because the best memories deserve more than a screen.</div></div>{foot(False)}</section>'''))
